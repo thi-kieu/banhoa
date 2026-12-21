@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Éclat Flora — Tiệm Hoa Tươi Nghệ Thuật</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF9F6',
+            charcoal: '#2C302E',
+            sage: '#5B6E5D',
+            terracotta: '#C28B7A',
+            sand: '#EFECE6'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #2C302E;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .cart-drawer {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .quick-add {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-charcoal antialiased">
+
+  <!-- 1. Announcement Bar -->
+  <div class="bg-sage text-white text-xs text-center py-2.5 px-4 tracking-wide">
+    Miễn phí giao hàng nội thành cho đơn từ 500.000đ &nbsp;|&nbsp; Giao nhanh hỏa tốc trong 2 giờ
+  </div>
+
+  <!-- Header & Navigation (Sticky) -->
+  <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-charcoal" aria-label="Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="#" class="font-serif text-2xl sm:text-3xl tracking-tight font-medium text-charcoal">
+          L'Éclat <span class="italic font-normal text-terracotta">Flora</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-charcoal/80">
+          <a href="#collections" class="hover:text-terracotta transition">Bộ sưu tập</a>
+          <a href="#occasions" class="hover:text-terracotta transition">Dịp tặng</a>
+          <a href="#builder" class="hover:text-terracotta transition">Thiết kế riêng</a>
+          <a href="#commitment" class="hover:text-terracotta transition">Về chúng tôi</a>
+        </nav>
+
+        <!-- Right Icons -->
+        <div class="flex items-center space-x-4">
+          <a href="#collections" class="p-2 text-charcoal/80 hover:text-terracotta transition hidden sm:block" aria-label="Tìm kiếm">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </a>
+          <button id="cart-open-btn" class="relative p-2 text-charcoal hover:text-terracotta transition flex items-center gap-1" aria-label="Giỏ hàng">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-count" class="bg-terracotta text-white text-[11px] font-semibold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-charcoal/10 bg-alabaster px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#collections" class="block hover:text-terracotta">Bộ sưu tập</a>
+      <a href="#occasions" class="block hover:text-terracotta">Dịp tặng</a>
+      <a href="#builder" class="block hover:text-terracotta">Thiết kế riêng</a>
+      <a href="#commitment" class="block hover:text-terracotta">Về chúng tôi</a>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+        <p class="text-xs uppercase tracking-[0.25em] text-sage font-semibold">Bespoke Floral Design</p>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.15] text-charcoal">
+          Gói trọn tâm tư trong từng <span class="italic text-terracotta">cánh hoa tươi</span>
+        </h1>
+        <p class="text-charcoal/70 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+          Mỗi bó hoa tại L'Éclat Flora được cắm thủ công mỗi sáng từ những giống hoa nhập khẩu và nội địa tuyển chọn, mang vẻ đẹp tinh tế, tự nhiên và bền lâu.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+          <a href="#collections" class="bg-terracotta text-white px-8 py-3.5 rounded-full text-sm font-medium hover:opacity-90 transition shadow-sm">
+            Khám phá Bộ sưu tập
+          </a>
+          <a href="#builder" class="border border-charcoal/30 text-charcoal px-8 py-3.5 rounded-full text-sm font-medium hover:border-charcoal hover:bg-sand/50 transition">
+            Đặt hoa thiết kế riêng
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-6">
+        <div class="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80" alt="Bó hoa nghệ thuật L'Éclat Flora" class="w-full h-full object-cover" />
+          <div class="absolute bottom-5 left-5 right-5 bg-alabaster/90 backdrop-blur-sm p-4 rounded-xl flex items-center justify-between border border-white/60">
+            <div>
+              <p class="text-xs text-sage font-medium uppercase tracking-wider">Giao nhanh 2H</p>
+              <p class="font-serif text-lg text-charcoal">Nàng Thơ Ban Mai</p>
+            </div>
+            <span class="font-medium text-terracotta">650.000đ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Shop by Occasion -->
+  <section id="occasions" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="text-center mb-10">
+      <p class="text-xs uppercase tracking-[0.2em] text-sage font-medium mb-2">Gửi trao yêu thương</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-charcoal">Chọn hoa theo dịp tặng</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <a href="#collections" class="group relative rounded-xl overflow-hidden aspect-[3/4]">
+        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80" alt="Hoa sinh nhật" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent flex items-end p-5">
+          <span class="font-serif text-xl text-white">Sinh nhật</span>
+        </div>
+      </a>
+      <a href="#collections" class="group relative rounded-xl overflow-hidden aspect-[3/4]">
+        <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=600&q=80" alt="Kỷ niệm & Tình yêu" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent flex items-end p-5">
+          <span class="font-serif text-xl text-white">Kỷ niệm & Tình yêu</span>
+        </div>
+      </a>
+      <a href="#collections" class="group relative rounded-xl overflow-hidden aspect-[3/4]">
+        <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=600&q=80" alt="Chúc mừng khai trương" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent flex items-end p-5">
+          <span class="font-serif text-xl text-white">Khai trương</span>
+        </div>
+      </a>
+      <a href="#collections" class="group relative rounded-xl overflow-hidden aspect-[3/4]">
+        <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=600&q=80" alt="Hoa cưới & Trang nhã" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent flex items-end p-5">
+          <span class="font-serif text-xl text-white">Hoa cưới & Trang nhã</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. Featured Products & Interactive Filter -->
+  <section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-sage font-medium mb-2">Bộ sưu tập mùa này</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-charcoal">Sản phẩm nổi bật</h2>
+      </div>
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2" id="filter-tabs">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-charcoal text-white transition">Tất cả</button>
+        <button data-filter="bestseller" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-sand text-charcoal hover:bg-charcoal/10 transition">Bán chạy</button>
+        <button data-filter="bo-hoa" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-sand text-charcoal hover:bg-charcoal/10 transition">Bó hoa</button>
+        <button data-filter="binh-hoa" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-sand text-charcoal hover:bg-charcoal/10 transition">Bình hoa</button>
+        <button data-filter="gio-hoa" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-sand text-charcoal hover:bg-charcoal/10 transition">Giỏ hoa</button>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- 5. Interactive Custom Bouquet Builder -->
+  <section id="builder" class="bg-sand/70 py-16 sm:py-20 my-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <p class="text-xs uppercase tracking-[0.2em] text-sage font-medium mb-2">Bespoke Experience</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mb-3">Tự thiết kế bó hoa của riêng bạn</h2>
+        <p class="text-charcoal/70 text-sm sm:text-base max-w-xl mx-auto">Chọn tông màu, kích thước và món quà nhỏ đi kèm để chúng tôi tạo nên dấu ấn độc bản dành riêng cho người thương.</p>
+      </div>
+
+      <div class="bg-alabaster rounded-2xl p-6 sm:p-10 shadow-sm border border-charcoal/5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Step 1: Tone -->
+          <div>
+            <p class="text-sm font-semibold text-charcoal mb-3">1. Chọn tông màu chủ đạo</p>
+            <div class="grid grid-cols-3 gap-3" id="builder-tone">
+              <button data-tone="Pastel Dịu Dàng" class="builder-tone-btn border-2 border-terracotta bg-white p-3 rounded-xl text-left transition">
+                <span class="block w-5 h-5 rounded-full bg-[#E8C5C1] mb-2"></span>
+                <span class="text-xs sm:text-sm font-medium block">Pastel</span>
+              </button>
+              <button data-tone="Rực Rỡ Ấm Áp" class="builder-tone-btn border border-charcoal/15 bg-white p-3 rounded-xl text-left transition">
+                <span class="block w-5 h-5 rounded-full bg-[#D97757] mb-2"></span>
+                <span class="text-xs sm:text-sm font-medium block">Rực rỡ</span>
+              </button>
+              <button data-tone="Trắng Xanh Thanh Lịch" class="builder-tone-btn border border-charcoal/15 bg-white p-3 rounded-xl text-left transition">
+                <span class="block w-5 h-5 rounded-full bg-[#8DA399] mb-2"></span>
+                <span class="text-xs sm:text-sm font-medium block">Trắng xanh</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Size -->
+          <div>
+            <p class="text-sm font-semibold text-charcoal mb-3">2. Chọn kích thước</p>
+            <div class="grid grid-cols-3 gap-3" id="builder-size">
+              <button data-size="Vừa (12-15 cành)" data-price="450000" class="builder-size-btn border-2 border-terracotta bg-white p-3 rounded-xl text-left transition">
+                <span class="text-sm font-medium block">Vừa</span>
+                <span class="text-xs text-charcoal/60">450.000đ</span>
+              </button>
+              <button data-size="Lớn (20-25 cành)" data-price="750000" class="builder-size-btn border border-charcoal/15 bg-white p-3 rounded-xl text-left transition">
+                <span class="text-sm font-medium block">Lớn</span>
+                <span class="text-xs text-charcoal/60">750.000đ</span>
+              </button>
+              <button data-size="Đặc biệt (35+ cành)" data-price="1250000" class="builder-size-btn border border-charcoal/15 bg-white p-3 rounded-xl text-left transition">
+                <span class="text-sm font-medium block">Đặc biệt</span>
+                <span class="text-xs text-charcoal/60">1.250.000đ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Add-on -->
+          <div>
+            <p class="text-sm font-semibold text-charcoal mb-3">3. Quà tặng kèm theo (tùy chọn)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="builder-addon">
+              <button data-addon="Thiệp viết tay" data-price="0" class="builder-addon-btn border-2 border-terracotta bg-white p-3 rounded-xl text-left transition">
+                <span class="text-sm font-medium block">Thiệp viết tay</span>
+                <span class="text-xs text-sage">Miễn phí</span>
+              </button>
+              <button data-addon="Nến thơm thiên nhiên" data-price="180000" class="builder-addon-btn border border-charcoal/15 bg-white p-3 rounded-xl text-left transition">
+                <span class="text-sm font-medium block">Nến thơm</span>
+                <span class="text-xs text-charcoal/60">+180.000đ</span>
+              </button>
+              <button data-addon="Socola thủ công" data-price="150000" class="builder-addon-btn border border-charcoal/15 bg-white p-3 rounded-xl text-left transition">
+                <span class="text-sm font-medium block">Socola Bỉ</span>
+                <span class="text-xs text-charcoal/60">+150.000đ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="lg:col-span-5 bg-white rounded-xl p-6 border border-charcoal/10 space-y-4">
+          <h3 class="font-serif text-xl text-charcoal border-b border-charcoal/10 pb-3">Bó hoa thiết kế của bạn</h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between">
+              <span class="text-charcoal/60">Tông màu:</span>
+              <span id="summary-tone" class="font-medium text-charcoal">Pastel Dịu Dàng</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-charcoal/60">Kích thước:</span>
+              <span id="summary-size" class="font-medium text-charcoal">Vừa (12-15 cành)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-charcoal/60">Gói kèm:</span>
+              <span id="summary-addon" class="font-medium text-charcoal">Thiệp viết tay</span>
+            </div>
+          </div>
+          <div class="border-t border-charcoal/10 pt-4 flex items-center justify-between">
+            <span class="text-sm text-charcoal/70">Ước tính:</span>
+            <span id="summary-price" class="font-serif text-2xl text-terracotta font-semibold">450.000đ</span>
+          </div>
+          <button id="add-custom-btn" class="w-full bg-charcoal text-white py-3.5 rounded-full text-sm font-medium hover:bg-terracotta transition">
+            Thêm bó hoa này vào giỏ
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Brand Story & Commitment -->
+  <section id="commitment" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div class="space-y-3 p-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-sage/10 text-sage flex items-center justify-center">
+          <i data-lucide="sprout" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-lg text-charcoal">Hoa nhập mới mỗi sáng</h3>
+        <p class="text-sm text-charcoal/65 font-light">Tuyển chọn trực tiếp từ nhà vườn Đà Lạt và nông trại quốc tế.</p>
+      </div>
+      <div class="space-y-3 p-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-sage/10 text-sage flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-lg text-charcoal">Cam kết tươi trên 5 ngày</h3>
+        <p class="text-sm text-charcoal/65 font-light">Kèm hướng dẫn dưỡng hoa và gói thuốc dưỡng tự nhiên.</p>
+      </div>
+      <div class="space-y-3 p-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-sage/10 text-sage flex items-center justify-center">
+          <i data-lucide="camera" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-lg text-charcoal">Gửi ảnh duyệt trước</h3>
+        <p class="text-sm text-charcoal/65 font-light">Chúng tôi luôn gửi hình thực tế để bạn ưng ý trước khi giao.</p>
+      </div>
+      <div class="space-y-3 p-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-sage/10 text-sage flex items-center justify-center">
+          <i data-lucide="clock" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-lg text-charcoal">Giao đúng giờ cam kết</h3>
+        <p class="text-sm text-charcoal/65 font-light">Hỗ trợ giao nhanh hỏa tốc 2 giờ tại khu vực nội thành.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Social Proof / Gallery -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-charcoal/10">
+    <div class="text-center mb-10">
+      <p class="text-xs uppercase tracking-[0.2em] text-sage font-medium mb-2">@leclat.flora</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-charcoal">Khoảnh khắc cùng khách hàng</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-5 rounded-xl border border-charcoal/5 shadow-sm space-y-4">
+        <div class="flex text-terracotta text-sm">★★★★★</div>
+        <p class="text-sm text-charcoal/80 italic leading-relaxed">"Hoa bên ngoài còn đẹp hơn trên ảnh, shop gói rất tinh tế và thơm nhẹ. Bạn gái mình nhận hoa sinh nhật mà bất ngờ mãi."</p>
+        <div class="text-xs text-charcoal/50 font-medium">— Minh Quân · Dịp sinh nhật</div>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-charcoal/5 shadow-sm space-y-4">
+        <div class="flex text-terracotta text-sm">★★★★★</div>
+        <p class="text-sm text-charcoal/80 italic leading-relaxed">"Đặt gấp trước 2 tiếng nhưng shop vẫn gửi ảnh duyệt kỹ càng rồi giao đúng giờ. Hoa tươi đến tận ngày thứ 7 vẫn rực rỡ."</p>
+        <div class="text-xs text-charcoal/50 font-medium">— Lan Anh · Kỷ niệm ngày cưới</div>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-charcoal/5 shadow-sm space-y-4">
+        <div class="flex text-terracotta text-sm">★★★★★</div>
+        <p class="text-sm text-charcoal/80 italic leading-relaxed">"Rất thích tính năng tự chọn tông màu và thêm nến thơm. Thiệp viết tay nắn nót, cảm giác rất trân trọng người nhận."</p>
+        <div class="text-xs text-charcoal/50 font-medium">— Thanh Thảo · Chúc mừng khai trương</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Footer -->
+  <footer class="bg-charcoal text-alabaster/80 py-16 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div class="space-y-4 md:col-span-2">
+        <a href="#" class="font-serif text-3xl text-white">L'Éclat <span class="italic text-terracotta">Flora</span></a>
+        <p class="text-sm text-alabaster/60 max-w-sm leading-relaxed">
+          Đăng ký nhận bản tin để được giảm <strong>10% cho đơn hàng đầu tiên</strong> và cập nhật những bộ sưu tập hoa theo mùa sớm nhất.
+        </p>
+        <form id="newsletter-form" class="flex max-w-sm gap-2 pt-2">
+          <input type="email" required placeholder="Email của bạn..." class="flex-1 bg-white/10 border border-white/20 rounded-full px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-terracotta" />
+          <button type="submit" class="bg-terracotta text-white px-5 py-2.5 rounded-full text-sm font-medium hover:opacity-90 transition">Đăng ký</button>
+        </form>
+      </div>
+      <div class="space-y-3 text-sm">
+        <h4 class="text-white font-medium uppercase tracking-wider text-xs mb-4">Cửa hàng</h4>
+        <p>128 Đường Hoa Hồng, Quận 1, TP.HCM</p>
+        <p>Hotline: 0909 123 456</p>
+        <p>Giờ mở cửa: 08:00 – 21:00 hằng ngày</p>
+      </div>
+      <div class="space-y-3 text-sm">
+        <h4 class="text-white font-medium uppercase tracking-wider text-xs mb-4">Hỗ trợ</h4>
+        <ul class="space-y-2">
+          <li><a href="#commitment" class="hover:text-terracotta transition">Chính sách bảo hành hoa tươi</a></li>
+          <li><a href="#collections" class="hover:text-terracotta transition">Hướng dẫn chăm sóc hoa</a></li>
+          <li><a href="#builder" class="hover:text-terracotta transition">Đặt hoa thiết kế riêng</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 mt-12 pt-6 text-xs text-center text-alabaster/40">
+      © 2026 L'Éclat Flora. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- 8. Slide-out Cart Drawer -->
+  <div id="cart-overlay" class="fixed inset-0 bg-charcoal/40 backdrop-blur-[2px] z-50 hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-alabaster z-50 shadow-2xl translate-x-full flex flex-col">
+    <div class="p-6 border-b border-charcoal/10 flex items-center justify-between">
+      <h3 class="font-serif text-2xl text-charcoal">Giỏ hàng của bạn</h3>
+      <button id="cart-close-btn" class="p-2 hover:text-terracotta transition" aria-label="Đóng">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Free shipping progress bar -->
+    <div class="bg-sand/70 px-6 py-3 text-xs">
+      <p id="freeship-text" class="text-charcoal/80 mb-1.5">Mua thêm <strong>500.000đ</strong> để được miễn phí vận chuyển</p>
+      <div class="w-full h-1.5 bg-charcoal/10 rounded-full overflow-hidden">
+        <div id="freeship-bar" class="h-full bg-sage transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-5">
+      <p class="text-sm text-charcoal/50 text-center py-10">Giỏ hàng của bạn đang trống.</p>
+    </div>
+
+    <!-- Card message & Delivery time -->
+    <div class="px-6 py-4 border-t border-charcoal/10 space-y-3 bg-white">
+      <div>
+        <label class="block text-xs font-medium text-charcoal/70 mb-1">Lời chúc trên thiệp (Miễn phí)</label>
+        <input id="card-message" type="text" placeholder="VD: Chúc mừng sinh nhật thật rực rỡ..." class="w-full border border-charcoal/15 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-terracotta" />
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-charcoal/70 mb-1">Khung giờ giao hàng</label>
+        <select id="delivery-slot" class="w-full border border-charcoal/15 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-terracotta bg-white">
+          <option>Giao nhanh trong 2 giờ</option>
+          <option>Buổi sáng (08:30 - 11:30)</option>
+          <option>Buổi chiều (13:30 - 17:00)</option>
+          <option>Buổi tối (18:00 - 20:30)</option>
+        </select>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <span class="text-sm text-charcoal/70">Tổng tạm tính</span>
+        <span id="cart-total" class="font-serif text-xl font-semibold text-terracotta">0đ</span>
+      </div>
+      <button id="checkout-btn" class="w-full bg-terracotta text-white py-3.5 rounded-full text-sm font-medium hover:opacity-90 transition">
+        Xác nhận đặt hoa
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast / Modal Notification -->
+  <div id="order-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-charcoal/50 p-4">
+    <div class="bg-alabaster rounded-2xl max-w-sm w-full p-8 text-center space-y-4 shadow-xl">
+      <div class="w-14 h-14 mx-auto rounded-full bg-sage/15 text-sage flex items-center justify-center">
+        <i data-lucide="check" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-serif text-2xl text-charcoal">Đặt hoa thành công!</h3>
+      <p class="text-sm text-charcoal/70 leading-relaxed">Cảm ơn bạn đã tin chọn L'Éclat Flora. Nhân viên của chúng tôi sẽ liên hệ xác nhận và gửi ảnh hoa trước khi giao.</p>
+      <button id="close-modal-btn" class="w-full bg-charcoal text-white py-2.5 rounded-full text-sm font-medium">Tiếp tục xem hoa</button>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mock Product Data (8 Vietnamese poetic flower arrangements)
+    const products = [
+      { id: 1, name: "Nàng Thơ Ban Mai", price: 650000, category: ["bo-hoa", "bestseller"], badge: "Best Seller", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, name: "Hoàng Hôn Đất Nung", price: 890000, category: ["bo-hoa", "bestseller"], badge: "Giao 2H", img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, name: "Sương Sớm Thảo Mộc", price: 1150000, category: ["binh-hoa"], badge: "Mới", img: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, name: "Ký Ức Mùa Thu", price: 780000, category: ["gio-hoa", "bestseller"], badge: "Best Seller", img: "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=600&q=80" },
+      { id: 5, name: "Giai Điệu Trắng Xanh", price: 520000, category: ["bo-hoa"], badge: "Giao 2H", img: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=600&q=80" },
+      { id: 6, name: "Hương Trà Pastel", price: 1450000, category: ["binh-hoa"], badge: "Cao cấp", img: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=600&q=80" },
+      { id: 7, name: "Vườn Nhỏ An Yên", price: 960000, category: ["gio-hoa"], badge: "Giao 2H", img: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=600&q=80" },
+      { id: 8, name: "Lời Hứa Vĩnh Cửu", price: 1800000, category: ["bo-hoa", "bestseller"], badge: "Đặc biệt", img: "https://images.unsplash.com/photo-1550593854-87edb352e3be?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    const formatVND = (n) => n.toLocaleString('vi-VN') + 'đ';
+
+    // Render Products
+    const productsGrid = document.getElementById('products-grid');
+    function renderProducts(filter = 'all') {
+      const filtered = filter === 'all' ? products : products.filter(p => p.category.includes(filter));
+      productsGrid.innerHTML = filtered.map(p => `
+        <div class="product-card group bg-white rounded-2xl overflow-hidden border border-charcoal/5 shadow-sm flex flex-col">
+          <div class="relative overflow-hidden aspect-[4/5] bg-sand">
+            <img src="${p.img}" alt="${p.name}" class="product-img w-full h-full object-cover transition duration-500" />
+            ${p.badge ? `<span class="absolute top-3 left-3 bg-alabaster/90 text-charcoal text-[11px] font-medium px-2.5 py-1 rounded-full">${p.badge}</span>` : ''}
+            <button onclick="addToCart(${p.id})" class="quick-add absolute bottom-3 left-3 right-3 bg-charcoal/90 text-white text-xs font-medium py-2.5 rounded-full opacity-0 translate-y-2 transition duration-300 hover:bg-terracotta">
+              + Thêm nhanh
+            </button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <h3 class="font-serif text-lg text-charcoal mb-1">${p.name}</h3>
+            <p class="text-sm font-medium text-terracotta">${formatVND(p.price)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderProducts();
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-white');
+          b.classList.add('bg-sand', 'text-charcoal');
+        });
+        btn.classList.add('bg-charcoal', 'text-white');
+        btn.classList.remove('bg-sand', 'text-charcoal');
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    // Cart State
+    let cart = [];
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+
+    function openCart() {
+      cartOverlay.classList.remove('hidden');
+      cartDrawer.classList.remove('translate-x-full');
+    }
+    function closeCart() {
+      cartOverlay.classList.add('hidden');
+      cartDrawer.classList.add('translate-x-full');
+    }
+
+    document.getElementById('cart-open-btn').addEventListener('click', openCart);
+    document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    window.addToCart = (id) => {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...product, qty: 1 });
+      updateCartUI();
+      openCart();
+    };
+
+    window.updateQty = (index, delta) => {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById('cart-count').textContent = totalQty;
+      document.getElementById('cart-total').textContent = formatVND(totalPrice);
+
+      // Freeship bar (500,000đ)
+      const target = 500000;
+      const pct = Math.min(100, (totalPrice / target) * 100);
+      document.getElementById('freeship-bar').style.width = pct + '%';
+      document.getElementById('freeship-text').innerHTML = totalPrice >= target
+        ? '<span class="text-sage font-medium">🎉 Bạn đã được miễn phí giao hàng nội thành!</span>'
+        : `Mua thêm <strong>${formatVND(target - totalPrice)}</strong> để được miễn phí vận chuyển`;
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-sm text-charcoal/50 text-center py-10">Giỏ hàng của bạn đang trống.</p>';
+        return;
+      }
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-4 items-center">
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-20 object-cover rounded-lg bg-sand" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-serif text-base text-charcoal truncate">${item.name}</h4>
+            <p class="text-xs text-terracotta font-medium mt-0.5">${formatVND(item.price)}</p>
+            <div class="flex items-center gap-3 mt-2">
+              <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded-full border border-charcoal/20 text-xs flex items-center justify-center hover:bg-sand">-</button>
+              <span class="text-xs font-medium">${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded-full border border-charcoal/20 text-xs flex items-center justify-center hover:bg-sand">+</button>
+            </div>
+          </div>
+          <button onclick="updateQty(${idx}, -999)" class="text-charcoal/30 hover:text-charcoal text-xs">Xóa</button>
+        </div>
+      `).join('');
+    }
+
+    // Custom Bouquet Builder Logic
+    let customState = { tone: 'Pastel Dịu Dàng', size: 'Vừa (12-15 cành)', sizePrice: 450000, addon: 'Thiệp viết tay', addonPrice: 0 };
+
+    function updateBuilderSummary() {
+      document.getElementById('summary-tone').textContent = customState.tone;
+      document.getElementById('summary-size').textContent = customState.size;
+      document.getElementById('summary-addon').textContent = customState.addon;
+      document.getElementById('summary-price').textContent = formatVND(customState.sizePrice + customState.addonPrice);
+    }
+
+    function setActiveBtn(selector, clicked) {
+      document.querySelectorAll(selector).forEach(b => {
+        b.classList.remove('border-2', 'border-terracotta');
+        b.classList.add('border', 'border-charcoal/15');
+      });
+      clicked.classList.remove('border', 'border-charcoal/15');
+      clicked.classList.add('border-2', 'border-terracotta');
+    }
+
+    document.querySelectorAll('.builder-tone-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveBtn('.builder-tone-btn', btn);
+        customState.tone = btn.dataset.tone;
+        updateBuilderSummary();
+      });
+    });
+    document.querySelectorAll('.builder-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveBtn('.builder-size-btn', btn);
+        customState.size = btn.dataset.size;
+        customState.sizePrice = parseInt(btn.dataset.price, 10);
+        updateBuilderSummary();
+      });
+    });
+    document.querySelectorAll('.builder-addon-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveBtn('.builder-addon-btn', btn);
+        customState.addon = btn.dataset.addon;
+        customState.addonPrice = parseInt(btn.dataset.price, 10);
+        updateBuilderSummary();
+      });
+    });
+
+    document.getElementById('add-custom-btn').addEventListener('click', () => {
+      cart.push({
+        id: Date.now(),
+        name: `Thiết kế riêng (${customState.tone})`,
+        price: customState.sizePrice + customState.addonPrice,
+        qty: 1,
+        img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80'
+      });
+      updateCartUI();
+      openCart();
+    });
+
+    // Checkout & Modal
+    const orderModal = document.getElementById('order-modal');
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      closeCart();
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      cart = [];
+      updateCartUI();
+    });
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+    });
+
+    // Mobile Menu
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Newsletter
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Cảm ơn bạn đã đăng ký! Mã giảm giá 10% là: WELCOME10');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
